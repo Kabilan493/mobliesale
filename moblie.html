@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kabil Mobile Shop | Elite Mobile Retail</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Geist:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffdbd1", "inverse-primary": "#6128ff", "tertiary": "#ffb5a0",
+                        "on-primary-container": "#cfc4ff", "surface-container": "#201f1f",
+                        "surface-container-lowest": "#0e0e0e", "on-tertiary-fixed-variant": "#872100",
+                        "inverse-on-surface": "#313030", "secondary-container": "#00eefc",
+                        "surface-bright": "#3a3939", "on-tertiary-fixed": "#3b0900",
+                        "on-primary-fixed": "#1c0062", "surface-dim": "#131313",
+                        "primary-fixed": "#e6deff", "primary-container": "#5800ff",
+                        "outline-variant": "#484457", "on-primary-fixed-variant": "#4800d6",
+                        "primary": "#cabeff", "on-primary": "#32009a", "surface-container-low": "#1c1b1b",
+                        "surface-container-highest": "#353534", "tertiary-container": "#a22900",
+                        "surface-tint": "#cabeff", "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a", "surface": "#131313",
+                        "on-secondary-container": "#00686f", "on-surface-variant": "#cac3da",
+                        "on-secondary-fixed-variant": "#004f54", "error": "#ffb4ab",
+                        "error-container": "#93000a", "secondary-fixed-dim": "#00dbe9",
+                        "primary-fixed-dim": "#cabeff", "on-error-container": "#ffdad6",
+                        "on-error": "#690005", "on-tertiary": "#601400", "background": "#131313",
+                        "on-surface": "#e5e2e1", "outline": "#938ea3", "on-secondary-fixed": "#002022",
+                        "on-secondary": "#00363a", "surface-variant": "#353534",
+                        "on-tertiary-container": "#ffbca9", "tertiary-fixed-dim": "#ffb5a0",
+                        "secondary-fixed": "#7df4ff", "on-background": "#e5e2e1", "secondary": "#d3fbff"
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    spacing: {
+                        "base": "4px", "gutter": "24px", "container-max": "1280px", "xl": "64px",
+                        "xs": "8px", "md": "24px", "margin-mobile": "20px", "sm": "16px", "lg": "40px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Inter"], "price-xl": ["Geist"], "body-md": ["Inter"],
+                        "display-lg": ["Inter"], "body-lg": ["Inter"], "label-md": ["Geist"],
+                        "headline-xl": ["Inter"], "display-lg-mobile": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "price-xl": ["28px", { "lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-xl": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #e5e2e1;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .nav-link {
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #d3fbff;
+        }
+
+        .nav-link.active {
+            color: #cabeff;
+            border-bottom: 2px solid #5800ff;
+            padding-bottom: 4px;
+        }
+
+        /* Page sections */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Animations */
+        .magichromatic-gradient {
+            background: linear-gradient(135deg, #5800ff 0%, #00dbe9 50%, #6128ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient-flow 5s ease infinite;
+        }
+
+        @keyframes gradient-flow {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #cabeff 0%, #fff 50%, #cabeff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Glow */
+        .tech-noir-glow {
+            box-shadow: 0 0 40px 0 rgba(88, 0, 255, 0.15);
+        }
+
+        .subtle-glow {
+            box-shadow: 0 0 30px 5px rgba(88, 0, 255, 0.08);
+        }
+
+        /* Brand cards */
+        .brand-card-glow {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .brand-card-glow:hover {
+            box-shadow: 0 20px 40px -15px rgba(88, 0, 255, 0.15);
+            background-color: #1a1a1a;
+            transform: translateY(-4px);
+        }
+
+        /* Glass */
+        .glass-panel {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #333;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(15, 15, 15, 0.7);
+        }
+
+        /* Product gallery */
+        .rim-light-image {
+            filter: drop-shadow(0 0 10px rgba(125, 244, 255, 0.2));
+        }
+
+        /* Color swatch */
+        .color-swatch-active {
+            outline: 2px solid #7df4ff;
+            outline-offset: 4px;
+        }
+
+        /* Checkout */
+        .step-active {
+            color: #cabeff;
+            border-bottom: 2px solid #5800ff;
+        }
+
+        .input-focus-effect:focus {
+            border-bottom-color: #5800ff !important;
+            outline: none;
+        }
+
+        /* Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0e0e0e;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #484457;
+        }
+
+        /* Cart badge */
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #5800ff;
+            color: #fff;
+            border-radius: 9999px;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Ripple */
+        @keyframes ripple-out {
+            to {
+                transform: translate(-50%, -50%) scale(15);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile fleet hover */
+        .fleet-card:hover .fleet-img {
+            transform: scale(1.1);
+        }
+
+        .fleet-img {
+            transition: transform 0.7s ease;
+        }
+
+        /* Smooth page transition */
+        .page {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Product detail sticky */
+        @media (min-width: 1024px) {
+            .product-sticky {
+                position: sticky;
+                top: 7rem;
+            }
+        }
+
+        /* Toast */
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            background: #5800ff;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-family: 'Geist', sans-serif;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Cart drawer */
+        #cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 95vw;
+            height: 100vh;
+            background: #0f0f0f;
+            border-left: 1px solid #484457;
+            z-index: 200;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        #cart-drawer.open {
+            right: 0;
+        }
+
+        #cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 199;
+            display: none;
+        }
+
+        #cart-overlay.open {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════ NAVIGATION ═══════════════════════════════════════════ -->
+    <nav id="topnav"
+        class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-20 bg-surface border-b border-outline-variant">
+        <span onclick="showPage('home')"
+            class="text-headline-xl font-headline-xl font-bold tracking-tighter text-primary uppercase cursor-pointer select-none">Kabil
+            Mobile Shop</span>
+        <div class="hidden md:flex items-center gap-lg ml-10">
+            <a onclick="showPage('home')"
+                class="nav-link text-on-surface-variant text-label-md font-label-md cursor-pointer"
+                id="nav-home">Home</a>
+            <a onclick="showPage('brands')"
+                class="nav-link text-on-surface-variant text-label-md font-label-md cursor-pointer"
+                id="nav-brands">Brands</a>
+            <a onclick="showPage('product')"
+                class="nav-link text-on-surface-variant text-label-md font-label-md cursor-pointer"
+                id="nav-product">Flagships</a>
+            <a onclick="showPage('checkout')"
+                class="nav-link text-on-surface-variant text-label-md font-label-md cursor-pointer"
+                id="nav-checkout">Support</a>
+        </div>
+        <div class="flex items-center gap-md">
+            <div
+                class="hidden lg:flex items-center bg-surface-container-low border border-outline-variant px-sm py-xs rounded-full">
+                <span class="material-symbols-outlined text-on-surface-variant" style="font-size:18px">search</span>
+                <input
+                    class="bg-transparent border-none focus:ring-0 text-label-md text-on-surface placeholder-on-surface-variant w-40 ml-1"
+                    placeholder="Search devices..." type="text" />
+            </div>
+            <div class="relative cursor-pointer" onclick="openCart()">
+                <span class="material-symbols-outlined text-primary hover:opacity-80 transition-all"
+                    style="font-size:24px">shopping_cart</span>
+                <span class="cart-badge" id="cart-count">0</span>
+            </div>
+            <span class="material-symbols-outlined text-primary hover:opacity-80 transition-all cursor-pointer"
+                style="font-size:24px">account_circle</span>
+            <!-- Mobile hamburger -->
+            <button class="md:hidden text-primary" onclick="toggleMobileMenu()">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed top-20 left-0 w-full bg-surface-container-low border-b border-outline-variant z-40 hidden">
+        <div class="flex flex-col p-md gap-md">
+            <a onclick="showPage('home');toggleMobileMenu()"
+                class="text-label-md font-label-md text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Home</a>
+            <a onclick="showPage('brands');toggleMobileMenu()"
+                class="text-label-md font-label-md text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Brands</a>
+            <a onclick="showPage('product');toggleMobileMenu()"
+                class="text-label-md font-label-md text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Flagships</a>
+            <a onclick="showPage('checkout');toggleMobileMenu()"
+                class="text-label-md font-label-md text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Support</a>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ CART DRAWER ═══════════════════════════════════════════ -->
+    <div id="cart-overlay" onclick="closeCart()"></div>
+    <div id="cart-drawer" class="p-lg flex flex-col gap-lg">
+        <div class="flex justify-between items-center border-b border-outline-variant pb-md">
+            <h2 class="text-headline-lg font-headline-lg text-primary uppercase">Your Cart</h2>
+            <button onclick="closeCart()"
+                class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">close</button>
+        </div>
+        <div id="cart-items" class="flex flex-col gap-md flex-1">
+            <div id="cart-empty" class="flex flex-col items-center justify-center py-xl text-on-surface-variant gap-md">
+                <span class="material-symbols-outlined" style="font-size:48px;opacity:0.3">shopping_cart</span>
+                <p class="text-label-md uppercase tracking-widest opacity-50">Your cart is empty</p>
+            </div>
+        </div>
+        <div class="border-t border-outline-variant pt-md space-y-sm">
+            <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant text-label-md uppercase">Total</span>
+                <span class="text-price-xl font-price-xl text-primary" id="cart-total">₹0</span>
+            </div>
+            <button onclick="showPage('checkout');closeCart()"
+                class="w-full py-md bg-primary-container text-white font-bold uppercase tracking-widest text-label-md hover:opacity-90 transition-all">Proceed
+                to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast">Added to cart</div>
+
+    <!-- ═══════════════════════════════════════════ PAGE: HOME ═══════════════════════════════════════════ -->
+    <div id="page-home" class="page active mt-20">
+        <!-- Hero -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+            <div class="absolute inset-0 z-0"
+                style="background: radial-gradient(ellipse at 60% 50%, rgba(88,0,255,0.12) 0%, transparent 70%)"></div>
+            <div class="relative z-10 container mx-auto px-gutter grid lg:grid-cols-2 gap-16 items-center py-20">
+                <div class="space-y-md">
+                    <span
+                        class="inline-block px-sm py-xs bg-primary-container text-on-primary-container text-label-md font-label-md uppercase tracking-widest">Global
+                        Premiere</span>
+                    <h1 class="text-display-lg-mobile md:text-display-lg font-display-lg leading-tight">
+                        iPhone 17 <br />
+                        <span class="magichromatic-gradient">Magichromatic</span>
+                    </h1>
+                    <p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg">
+                        Experience color in another dimension. The world's first liquid-crystal structural finish that
+                        shifts with your environment.
+                    </p>
+                    <div class="flex flex-wrap gap-md pt-md">
+                        <button onclick="addToCart('iPhone 17 Magichromatic','₹1,29,999')"
+                            class="px-10 py-md bg-primary-container text-white text-label-md font-bold uppercase tracking-widest border-0 transition-all hover:brightness-110 active:scale-95">Pre-Order
+                            Now</button>
+                        <button onclick="showPage('product')"
+                            class="px-10 py-md border border-white text-white text-label-md font-bold uppercase tracking-widest transition-all hover:bg-white hover:text-black">Discover
+                            Tech</button>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-20 bg-primary/20 blur-[120px] rounded-full group-hover:bg-primary/30 transition-all">
+                    </div>
+                    <img class="relative z-10 w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaCpvKwrb07sJePZmjSmmB0kM2bvYa_Fga-199gOdlYx5F7oGGOgVkLRUF9_xqcSzZrbalzbZbJZpEVkDuuT4lLow3yzk7cfCILkaEeZG6K24Ap0cR7uuWa61pybQGE0AIP6G-WZdqL2-uZvSIPGK61bRY8XbGRg7myCyu4LU-SbelWy5XbtEo4MXz-Le_2dYYDTzMrxoC5OJEE9-DtUY2P_Bhl2gvAvCRvtuBGSqVza59tea7_4mcJdKtNBcnuJB8YOsbYm9uaDw"
+                        alt="iPhone 17 Magichromatic" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Brands -->
+        <section class="py-xl bg-surface-container-lowest border-y border-outline-variant">
+            <div class="px-gutter mb-lg flex justify-between items-end">
+                <div>
+                    <h2 class="text-headline-xl font-headline-xl text-primary">Top 100 Brands</h2>
+                    <p class="text-body-md font-body-md text-on-surface-variant">The absolute hierarchy of mobile
+                        engineering.</p>
+                </div>
+                <button onclick="showPage('brands')"
+                    class="flex items-center gap-xs text-secondary hover:underline transition-all text-label-md">
+                    View Complete Index <span class="material-symbols-outlined"
+                        style="font-size:18px">arrow_forward</span>
+                </button>
+            </div>
+            <div class="flex overflow-x-auto gap-lg px-gutter py-md no-scrollbar">
+                <div class="flex-none w-48 aspect-square bg-surface border border-outline-variant flex items-center justify-center p-md group hover:border-primary transition-colors cursor-pointer"
+                    onclick="showPage('brands')">
+                    <img class="w-20 grayscale group-hover:grayscale-0 transition-all"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmGhhpP59B1EoNwqCwAryI_nhq6v0ZRUzb9udxb4dBjRsphjqqJHBw-_XLLsBI4Wo2e0ha9nQm7D72MVtGA4QKkzWJMHLfxnLSlH4HdPYdRIwpe3dYYhnZL6bJ9n2Akr3wtnxIacJBNu9bTb8rg0FpL_uYIcI6KJ2D_NdWOmAeiF_IT4QmGQLULhcWmHtWWJ_keYTgx9tp7IP1S_wW46AtNBy-_2qlsMGpYHPVbtaW3iHsls_QVUA7JvOmpx3atM1k5hY9Dv9WqSM"
+                        alt="Samsung" />
+                </div>
+                <div class="flex-none w-48 aspect-square bg-surface border border-outline-variant flex items-center justify-center p-md group hover:border-primary transition-colors cursor-pointer"
+                    onclick="showPage('brands')">
+                    <img class="w-20 grayscale group-hover:grayscale-0 transition-all"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmGhhpP59B1EoNwqCwAryI_nhq6v0ZRUzb9udxb4dBjRsphjqqJHBw-_XLLsBI4Wo2e0ha9nQm7D72MVtGA4QKkzWJMHLfxnLSlH4HdPYdRIwpe3dYYhnZL6bJ9n2Akr3wtnxIacJBNu9bTb8rg0FpL_uYIcI6KJ2D_NdWOmAeiF_IT4QmGQLULhcWmHtWWJ_keYTgx9tp7IP1S_wW46AtNBy-_2qlsMGpYHPVbtaW3iHsls_QVUA7JvOmpx3atM1k5hY9Dv9WqSM"
+                        alt="Apple" />
+                </div>
+                <div class="flex-none w-48 aspect-square bg-surface border border-outline-variant flex items-center justify-center p-md group hover:border-primary transition-colors cursor-pointer"
+                    onclick="showPage('brands')">
+                    <img class="w-16 grayscale group-hover:grayscale-0 transition-all"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBkmYdg8AtTcKNQEtp5GPZkBnP2GWO4Tf7nyNWDHPOZVy7pzYdH-WiFOJwRrlEWxBv9UfmBFULBEL4ewB5Ldavi_M_W7DCVSJ3YWhQ25O8q3ir4L4YYFSd6fib_siJT77h5BhPahZFzYXjQHLa8NWXssyn-C6GyiwDXwPU2Sx8SdF9Pm1kdfCYU2NGEIePEXNVjTYtBg1LYAKxRj4_GyBPnOif7Zdpo4951bf1CyorODKPVWNxpJg6MqQLPonr8egWrCiLp58orbo"
+                        alt="Google" />
+                </div>
+                <div class="flex-none w-48 aspect-square bg-surface border border-outline-variant flex items-center justify-center p-md group hover:border-primary transition-colors cursor-pointer"
+                    onclick="showPage('brands')">
+                    <img class="w-24 grayscale group-hover:grayscale-0 transition-all"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9pfseTNgQpJ_Msa8LomTrZK-EQjzzpZYcqGcxR3SgYEFjWytIGvTUwu0veDgcjhbYP9_NN83v-d7ZhmPNIq907Nx8hL93L7FHNPvOwN-A8G8fYOBy65g4ZW-9nzuxKPKZ3gzSRxPHvu88NGLRpsLEZzdrZq8Yv-eHs7ZXWLfg82aBg04AbF8vBwWmjKd48jBGYi4ROfZoONCYXZ8Q_fjy_KZ-pYGYkLYS7WvFNXKKOulUzW7UohImlFAj3P6477OBlzKhNT7XLp8"
+                        alt="Oppo" />
+                </div>
+                <div class="flex-none w-48 aspect-square bg-surface border border-outline-variant flex items-center justify-center p-md group hover:border-primary transition-colors cursor-pointer"
+                    onclick="showPage('brands')">
+                    <img class="w-16 grayscale group-hover:grayscale-0 transition-all"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbih91fzd5TD9qe_C_6Nh53E93ivWNb4ZjRF22OqDfX5G7ncv7waY0RkofJ3fd7aKJeK-Y2MCHSExWeqQPVKVA6npC16Q0gQZcld-YLFWk1jNTHssbJ6EuUCR5BsGVUywGzHwxKy3COaSRGPWiytQr2offoG5UCRsOni8ZmH0DnF1WzxZvn4Fwshz-uw_-P77jMHqmeAvNPSJehdG9W6rv2t1zZV_erraPLHAhz0w-iDVi8p-VeuXUghHiqiaZGNENG8XgM63GV3g"
+                        alt="Xiaomi" />
+                </div>
+                <div class="flex-none w-48 aspect-square bg-surface border border-outline-variant flex items-center justify-center p-md group hover:border-primary transition-colors cursor-pointer"
+                    onclick="showPage('brands')">
+                    <img class="w-28 grayscale group-hover:grayscale-0 transition-all"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGa2z7JDAtJNW44KyK6WRU4bgKF3CF2QFWWG7FIOGMfowjUKokm1gED7QSeqga8Wekt1VBIuChGNoG-d095967AKS-G4ISXjdGmNKuLniDrC7PXQpymDoesfv0bKd7pyGNuy7sjf9yH1jwRnthpl0QX0aAxn_7GtNSdLEBeUboAfU3eettxgqtDpgIvzS9PrfHumojzCgjrAgWmd_L6Wia8SYXcnuPiy36a4xjaI1YN-OhhXtVpaEaryfaBJ7zKl83ua1kKazZe8M"
+                        alt="Sony" />
+                </div>
+                <div class="flex-none w-48 aspect-square bg-surface border border-outline-variant flex items-center justify-center p-md group hover:border-primary transition-colors cursor-pointer"
+                    onclick="showPage('brands')">
+                    <img class="w-20 grayscale group-hover:grayscale-0 transition-all"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3fRhGPwdDmPzOf_4aISFa_bPKmA74kUpkkdigoorbTnVG4KMAFlSOyYNoVyAiW1yUJ4Pw_zNjKaXBYoQOYdxi3_HhOmToo7_0q-r2V_hUtAApH5p9ouBVl7ydQ4hXP-zCFrxc-AnItOQ94xEbtEZv1Gw201StwaJerwbBZyyb1OeAYGfcJQE7jiUYtL3lJtjoR2NOqbkExzkrvfqbuF8VKZrTAXPRWKl0jiXpb_eYcVyr8QyPRwZZVwj605Dokz79nftXOiiqhqc"
+                        alt="ASUS ROG" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Fleet -->
+        <section class="py-xl px-gutter max-w-screen-xl mx-auto">
+            <div class="mb-lg">
+                <h2
+                    class="text-display-lg-mobile md:text-headline-xl font-headline-xl text-primary uppercase tracking-tighter">
+                    The Mobile Fleet</h2>
+                <p class="text-body-lg font-body-lg text-on-surface-variant">Uncompromising performance. Distinctive
+                    design.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                <!-- Galaxy S26 Ultra -->
+                <div class="bg-surface-container border border-outline-variant overflow-hidden group fleet-card cursor-pointer"
+                    onclick="showPage('product')">
+                    <div class="h-80 relative overflow-hidden bg-black">
+                        <img class="fleet-img w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuByJD7RPNfmoSIUE-2uybNZptslzuz0OHEIt76W5Omz1ktYD9T7vs8MaMvyge6lBULYvPkMubGrX0thxiFSE29z77SU5npHxx-gEm_qlWbpDrNj4nE3ttl81N_cCUUgo-yhNcVXahyTDR5w4I85tq3ZudBSnzmhpNeD-jjOKSqOl_Ab-MtG_-r5gb2DQzVnBxiWKWQY9fpJ5MiBxpxImzEAOHY7sre2TdJatgbt1YoUC4-EfaqXv7RlxuIdppfSyXgIhjnpgPbaL24"
+                            alt="Galaxy S26 Ultra" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="text-label-md font-label-md text-secondary uppercase tracking-widest">Titanium
+                                Grade</span>
+                        </div>
+                    </div>
+                    <div class="p-lg space-y-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-headline-lg font-headline-lg">Galaxy S26 Ultra</h3>
+                            <span class="text-price-xl font-price-xl text-primary">$1,299</span>
+                        </div>
+                        <p class="text-body-md font-body-md text-on-surface-variant">Snapdragon 8 Gen 5 Elite. 400MP
+                            Space Zoom. Integrated AI Core.</p>
+                        <button onclick="event.stopPropagation();addToCart('Galaxy S26 Ultra','$1,299')"
+                            class="w-full mt-md py-sm border border-outline hover:bg-white hover:text-black transition-all text-label-md font-bold uppercase">Add
+                            to Cart</button>
+                    </div>
+                </div>
+                <!-- Find X9 Ultra -->
+                <div class="bg-surface-container border border-outline-variant overflow-hidden group fleet-card cursor-pointer"
+                    onclick="showPage('product')">
+                    <div class="h-80 relative overflow-hidden bg-black">
+                        <img class="fleet-img w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUCd8Ei_QVBKaVJBwQiAmnp9--Y4ZJpe2FY5bH6MDPFyYPLL8Hn1l-ZBM7s0VkBXqNSLVxC4JBCTQz6l9lrqc-VM1JQIF7Y4cRx_Th7xjrsQ2ZJqMBA4Wy87c5zKfQXC62E6TE-m1r_FRZ_UCSfYJwgbsh6m0ssh_LXxJ6TVHNu7DzDhA188yIQNuicMuhlHCKq7t-AGdH0htJ2JjbWxfkvdruFuF2oOhhLoSETjGrF1B29m9_Ft2CSHBgVVrLxklot8FldPxt8mY"
+                            alt="Find X9 Ultra" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span
+                                class="text-label-md font-label-md text-secondary uppercase tracking-widest">Hasselblad
+                                Optics</span>
+                        </div>
+                    </div>
+                    <div class="p-lg space-y-sm">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-headline-lg font-headline-lg">Find X9 Ultra</h3>
+                            <span class="text-price-xl font-price-xl text-primary">$1,149</span>
+                        </div>
+                        <p class="text-body-md font-body-md text-on-surface-variant">1-inch Quad Master Sensors.
+                            Hyper-Dynamic Display. 150W Flash Charge.</p>
+                        <button onclick="event.stopPropagation();addToCart('Find X9 Ultra','$1,149')"
+                            class="w-full mt-md py-sm border border-outline hover:bg-white hover:text-black transition-all text-label-md font-bold uppercase">Add
+                            to Cart</button>
+                    </div>
+                </div>
+                <!-- Limited Edition -->
+                <div class="bg-primary-container relative p-lg flex flex-col justify-between overflow-hidden group cursor-pointer"
+                    onclick="showPage('product')">
+                    <div
+                        class="absolute -right-20 -top-20 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all">
+                    </div>
+                    <div class="relative z-10 space-y-md">
+                        <span class="material-symbols-outlined text-4xl">workspace_premium</span>
+                        <h3 class="text-headline-xl font-headline-xl leading-none">Limited <br />Edition <br />Drops
+                        </h3>
+                        <p class="text-body-md font-body-md opacity-80">Access exclusive collaboration units and bespoke
+                            finishes before they hit the mass market.</p>
+                    </div>
+                    <button
+                        class="relative z-10 flex items-center justify-between w-full mt-16 text-label-md font-bold uppercase tracking-widest group/btn">
+                        Explore Vault <span
+                            class="material-symbols-outlined group-hover/btn:translate-x-2 transition-transform">arrow_right_alt</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Elite Concierge -->
+        <section class="relative py-xl my-xl">
+            <div class="absolute inset-0 z-0"
+                style="background: linear-gradient(to right, black, rgba(0,0,0,0.85), transparent), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEgHLk0EPB205LzuUIlglrT19KJ46NhGfCVlSkx56VQGlv7CMwR5kuZ-ZyzthuZmIUUNjLonyP7IaCyzI8iJuzxGW8la2PGPeASMYTeA4KbeyDp5U6jbN2OuWiBZzxciqPSwcwgQ10bGltm5_kned-gCEzPI_zCa1j4Mg5gLt0PiF9DqQYRf6StF1XFAtgXGIPaB1HKzZGZQnox_3_4ROuPSPGGtVSpSibnRUx5t80bSRONDg-9IneQ_AqCO2giGr238224hsZ2cs') center/cover no-repeat; opacity: 0.6">
+            </div>
+            <div class="relative z-10 container mx-auto px-gutter py-16">
+                <div class="max-w-xl space-y-md">
+                    <h2 class="text-display-lg-mobile md:text-display-lg font-display-lg">Elite Concierge</h2>
+                    <p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg">
+                        White-glove service for the most discerning tech enthusiasts. 24/7 priority access, on-site
+                        setup, and lifetime technical maintenance for every flagship purchased.
+                    </p>
+                    <div class="flex items-center gap-lg py-md">
+                        <div class="flex flex-col">
+                            <span class="text-headline-lg font-headline-lg text-primary">15min</span>
+                            <span class="text-label-md font-label-md uppercase opacity-60">Avg. Response</span>
+                        </div>
+                        <div class="w-px h-12 bg-outline-variant"></div>
+                        <div class="flex flex-col">
+                            <span class="text-headline-lg font-headline-lg text-primary">24/7</span>
+                            <span class="text-label-md font-label-md uppercase opacity-60">Global Coverage</span>
+                        </div>
+                    </div>
+                    <button
+                        class="px-10 py-md bg-secondary-container text-on-secondary-container text-label-md font-bold uppercase tracking-widest tech-noir-glow transition-all hover:scale-105">Request
+                        Membership</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer
+            class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-start gap-md bg-surface-container-lowest border-t border-outline-variant">
+            <div class="space-y-md max-w-sm">
+                <span class="text-headline-lg font-headline-lg font-bold text-primary uppercase">Kabil Mobile
+                    Shop</span>
+                <p class="text-body-md font-body-md text-on-surface-variant">The definitive source for elite mobile
+                    hardware. We curate the world's most powerful devices for those who demand nothing but excellence.
+                </p>
+                <div class="flex gap-md">
+                    <span
+                        class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70 transition-all">public</span>
+                    <span
+                        class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70 transition-all">hub</span>
+                    <span
+                        class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70 transition-all">contact_support</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-16">
+                <div class="space-y-sm">
+                    <h4 class="text-label-md font-bold uppercase tracking-widest text-primary">Discover</h4>
+                    <ul class="space-y-xs">
+                        <li><a onclick="showPage('product')"
+                                class="text-on-surface-variant text-label-md hover:text-tertiary-fixed transition-colors cursor-pointer">Flagships</a>
+                        </li>
+                        <li><a onclick="showPage('brands')"
+                                class="text-on-surface-variant text-label-md hover:text-tertiary-fixed transition-colors cursor-pointer">Brands</a>
+                        </li>
+                        <li><a
+                                class="text-on-surface-variant text-label-md hover:text-tertiary-fixed transition-colors cursor-pointer">Regional
+                                Stores</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-sm">
+                    <h4 class="text-label-md font-bold uppercase tracking-widest text-primary">Service</h4>
+                    <ul class="space-y-xs">
+                        <li><a onclick="showPage('checkout')"
+                                class="text-on-surface-variant text-label-md hover:text-tertiary-fixed transition-colors cursor-pointer">Track
+                                Order</a></li>
+                        <li><a
+                                class="text-on-surface-variant text-label-md hover:text-tertiary-fixed transition-colors cursor-pointer">Privacy
+                                Policy</a></li>
+                        <li><a
+                                class="text-on-surface-variant text-label-md hover:text-tertiary-fixed transition-colors cursor-pointer">Terms
+                                of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="md:text-right space-y-md">
+                <p class="text-body-md font-body-md text-tertiary max-w-xs md:ml-auto">© 2024 Kabil Mobile Shop. All
+                    Rights Reserved. Engineered for Excellence.</p>
+                <div class="bg-surface p-sm border border-outline-variant inline-block">
+                    <p class="text-label-md font-label-md text-on-surface-variant">Status: <span
+                            class="text-green-500">Global Logistics Active</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ PAGE: PRODUCT ═══════════════════════════════════════════ -->
+    <div id="page-product" class="page mt-20">
+        <main class="pt-10 min-h-screen">
+            <section class="max-w-screen-xl mx-auto px-gutter grid grid-cols-1 lg:grid-cols-12 gap-16 py-lg">
+                <!-- Gallery -->
+                <div class="lg:col-span-7 flex flex-col gap-sm">
+                    <div
+                        class="relative group aspect-square overflow-hidden bg-surface-container-lowest tech-noir-glow border border-outline-variant flex items-center justify-center p-md">
+                        <img id="main-product-img"
+                            class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-700"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ5GWybPtsbPZK15l2h5CN5DluqNImzmKsOALA1H8YinfNMHPxqICHAXhoabLxveHq0ss3uDwwTNasjqC44wG6Z94_mIisfy-PYWckQkGWaRXXZrxgWAH5OLBOabyh-55VESF8-AH_66gPa5ksXq4NGQtVHomnO3_Pdxn1lWxQgpwfjyo4C21cF9kRVE6o8RdEM92v-4rcerdKsVprrY76dyasX-_azGjZ34vJM32evZolZa06wvGHg5yjgAeSRYAkC2RgbYvyuQc"
+                            alt="Neon X-1 Pro Front" />
+                        <div class="absolute bottom-md left-md">
+                            <div
+                                class="px-sm py-xs bg-black/60 backdrop-blur-md border border-white/10 font-label-md text-label-md uppercase tracking-widest">
+                                Front View</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-sm">
+                        <div class="aspect-square bg-surface-container-low border border-outline-variant hover:border-primary transition-colors cursor-pointer flex items-center justify-center p-xs"
+                            onclick="switchImg(this,'https://lh3.googleusercontent.com/aida-public/AB6AXuAJVv5ddOCA74cbFVEujHrjvE0myLtPPpwrnuuHxXpd2mkfLQyKPVp3Nw_4TJ6ysHS9buZVqPNtrxL0tDciihGmcxy4xQ5o-w6fGb0cvARL-q8T8R8xeNJ0etRYqA9kOlopO28lBUfW0f6QPpSjWwCQ1GJoC4t9jHfsZXgYRPwq5zDWntWS0PmNlQUQqTjDcl_-trwlHKzM4kAL_NdMq9npXbAOcnF2438-tc-mEiUnChy3WBNrcS0zenoFscil8bqztIcQWOVeigk')">
+                            <img class="w-full h-full object-contain"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJVv5ddOCA74cbFVEujHrjvE0myLtPPpwrnuuHxXpd2mkfLQyKPVp3Nw_4TJ6ysHS9buZVqPNtrxL0tDciihGmcxy4xQ5o-w6fGb0cvARL-q8T8R8xeNJ0etRYqA9kOlopO28lBUfW0f6QPpSjWwCQ1GJoC4t9jHfsZXgYRPwq5zDWntWS0PmNlQUQqTjDcl_-trwlHKzM4kAL_NdMq9npXbAOcnF2438-tc-mEiUnChy3WBNrcS0zenoFscil8bqztIcQWOVeigk"
+                                alt="Side" />
+                        </div>
+                        <div class="aspect-square bg-surface-container-low border border-outline-variant hover:border-primary transition-colors cursor-pointer flex items-center justify-center p-xs"
+                            onclick="switchImg(this,'https://lh3.googleusercontent.com/aida-public/AB6AXuDXAdWEgA3jLzkFiwtkn-Cj0Y7mizttySMBtGgTeCsOavjDAzn-uybwVeT9HyBwrMWQ0nMxjU8-Pf3Hg8fyupXNU2ga_RGoSlRAvpTMbPKMD0PynUzZwTvXjmQBV3WyUAF_OsSOBysMqYecc7wCGVGO63ofT366gROtZzkiFte8FsXidrMEkakvKAdEs2wtMiKrrCu-DUsChFjV_5AIgpMWhweqPvWhdKy2_xXQVCJ9aNoZOvZ2zR7WDTDppuMjQeRf6pL0jm1iLZs')">
+                            <img class="w-full h-full object-contain"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXAdWEgA3jLzkFiwtkn-Cj0Y7mizttySMBtGgTeCsOavjDAzn-uybwVeT9HyBwrMWQ0nMxjU8-Pf3Hg8fyupXNU2ga_RGoSlRAvpTMbPKMD0PynUzZwTvXjmQBV3WyUAF_OsSOBysMqYecc7wCGVGO63ofT366gROtZzkiFte8FsXidrMEkakvKAdEs2wtMiKrrCu-DUsChFjV_5AIgpMWhweqPvWhdKy2_xXQVCJ9aNoZOvZ2zR7WDTDppuMjQeRf6pL0jm1iLZs"
+                                alt="Camera" />
+                        </div>
+                        <div
+                            class="aspect-square bg-surface-container-low border border-outline-variant hover:border-primary transition-colors cursor-pointer flex items-center justify-center p-xs relative">
+                            <div class="absolute inset-0 bg-primary/20 flex items-center justify-center z-10">
+                                <span class="material-symbols-outlined text-primary"
+                                    style="font-size:40px">play_circle</span>
+                            </div>
+                            <img class="w-full h-full object-cover opacity-50"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhQcfGQ9AQjERLKRhCJEwW5-WSxBxGHJN4ekikxvPu6-nSat19rUyZAtqaEZE1dOvVRumJDDPPtGI8YHp9VbO1RKwNYbaN9tIlDYSfVyDzRLQ_kjt5dwT9i8_bN_50BLe-JCs7gxxpafp3ds68hD_DhfCf7ZcxffrGNA7YKK6CX1Qb8b1VC2ZpdaMPLvmxVyxSQXqUZKKphn446jLh3Imu-v8Uc8LDTI2QHX7qo8gamdqkJ2nvunfPsPkS7Vk0B7ZFANLbUfhJh_k"
+                                alt="Video" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Config -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <div class="product-sticky space-y-lg">
+                        <header>
+                            <span
+                                class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest mb-xs block">Premium
+                                Performance</span>
+                            <h1 class="text-display-lg font-display-lg text-on-surface">Neon X-1 Pro</h1>
+                            <p class="text-body-lg font-body-lg text-on-surface-variant mt-sm">Forged in the dark,
+                                engineered for light. The ultimate synthesis of computational power and artisan hardware
+                                design.</p>
+                        </header>
+                        <div class="flex items-baseline gap-sm">
+                            <span class="text-price-xl font-price-xl text-primary">₹99,999.00</span>
+                            <span
+                                class="text-body-md font-body-md text-on-surface-variant line-through">₹1,19,999.00</span>
+                        </div>
+                        <!-- Color Swatches -->
+                        <div class="space-y-sm">
+                            <h3 class="text-label-md font-label-md text-on-surface uppercase tracking-wider"
+                                id="color-label">Finish: Obsidian Void</h3>
+                            <div class="flex gap-md">
+                                <button onclick="selectColor(this,'Obsidian Void')"
+                                    class="w-10 h-10 rounded-full bg-[#0F0F0F] border-2 border-outline color-swatch-active"
+                                    title="Obsidian Void"></button>
+                                <button onclick="selectColor(this,'Cyber Steel')"
+                                    class="w-10 h-10 rounded-full bg-[#1A1A1A] border-2 border-outline-variant hover:border-primary transition-colors"
+                                    title="Cyber Steel"></button>
+                                <button onclick="selectColor(this,'Hyper Purple')"
+                                    class="w-10 h-10 rounded-full bg-[#2E0066] border-2 border-outline-variant hover:border-primary transition-colors"
+                                    title="Hyper Purple"></button>
+                            </div>
+                        </div>
+                        <!-- Storage -->
+                        <div class="space-y-sm">
+                            <h3 class="text-label-md font-label-md text-on-surface uppercase tracking-wider">Capacity
+                            </h3>
+                            <div class="grid grid-cols-2 gap-sm">
+                                <button id="stor-256" onclick="selectStorage('256GB',this)"
+                                    class="p-md border border-primary bg-primary/10 text-on-primary-container text-left transition-all">
+                                    <span class="block font-headline-lg text-headline-lg">256GB</span>
+                                    <span class="block font-label-md text-label-md opacity-70">Standard
+                                        Performance</span>
+                                </button>
+                                <button id="stor-512" onclick="selectStorage('512GB',this)"
+                                    class="p-md border border-outline-variant hover:border-secondary transition-all text-left">
+                                    <span class="block font-headline-lg text-headline-lg">512GB</span>
+                                    <span class="block font-label-md text-label-md opacity-70">+ ₹15,000</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- CTA -->
+                        <div class="flex flex-col gap-sm pt-md">
+                            <button onclick="addToCart('Neon X-1 Pro','₹99,999');showPage('checkout')"
+                                class="w-full py-lg bg-primary-container text-on-primary font-headline-lg text-headline-lg uppercase tracking-widest hover:opacity-90 active:scale-95 transition-all">Buy
+                                Now</button>
+                            <button onclick="addToCart('Neon X-1 Pro','₹99,999')"
+                                class="w-full py-lg border border-on-surface text-on-surface font-headline-lg text-headline-lg uppercase tracking-widest hover:bg-on-surface hover:text-surface transition-all">Add
+                                to Cart</button>
+                        </div>
+                        <!-- Feature grid -->
+                        <div class="grid grid-cols-2 gap-md pt-lg border-t border-outline-variant">
+                            <div class="flex items-center gap-sm"><span
+                                    class="material-symbols-outlined text-secondary-fixed">bolt</span><span
+                                    class="font-label-md text-label-md uppercase">6.8" 165Hz LTPO</span></div>
+                            <div class="flex items-center gap-sm"><span
+                                    class="material-symbols-outlined text-secondary-fixed">memory</span><span
+                                    class="font-label-md text-label-md uppercase">Tensor G4X Chip</span></div>
+                            <div class="flex items-center gap-sm"><span
+                                    class="material-symbols-outlined text-secondary-fixed">photo_camera</span><span
+                                    class="font-label-md text-label-md uppercase">200MP UltraLens</span></div>
+                            <div class="flex items-center gap-sm"><span
+                                    class="material-symbols-outlined text-secondary-fixed">battery_charging_full</span><span
+                                    class="font-label-md text-label-md uppercase">120W HyperCharge</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison -->
+            <section class="bg-surface-container-low py-xl mt-xl">
+                <div class="max-w-screen-xl mx-auto px-gutter">
+                    <header class="text-center mb-xl">
+                        <h2 class="text-display-lg font-display-lg text-on-surface">The Competitive Edge</h2>
+                        <p class="text-body-md font-body-md text-on-surface-variant max-w-2xl mx-auto mt-md">A direct
+                            comparison of specification dominance between the Neon series and industry standard-bearers.
+                        </p>
+                    </header>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr
+                                    class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest border-b border-outline-variant">
+                                    <th class="text-left py-md px-lg">Feature</th>
+                                    <th class="text-center py-md px-lg bg-surface-container-high/50 text-primary">Neon
+                                        X-1 Pro</th>
+                                    <th class="text-center py-md px-lg">Competitor A</th>
+                                    <th class="text-center py-md px-lg">Competitor B</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-body-md text-body-md text-on-surface">
+                                <tr
+                                    class="border-b border-outline-variant/30 hover:bg-surface-container transition-colors">
+                                    <td class="py-lg px-lg font-bold">Processor Score</td>
+                                    <td
+                                        class="text-center py-lg px-lg bg-surface-container-high/30 font-bold text-secondary-fixed">
+                                        1,842,000 Antutu</td>
+                                    <td class="text-center py-lg px-lg">1,450,000 Antutu</td>
+                                    <td class="text-center py-lg px-lg">1,510,000 Antutu</td>
+                                </tr>
+                                <tr
+                                    class="border-b border-outline-variant/30 hover:bg-surface-container transition-colors">
+                                    <td class="py-lg px-lg font-bold">Peak Brightness</td>
+                                    <td
+                                        class="text-center py-lg px-lg bg-surface-container-high/30 font-bold text-secondary-fixed">
+                                        4,500 Nits</td>
+                                    <td class="text-center py-lg px-lg">2,600 Nits</td>
+                                    <td class="text-center py-lg px-lg">2,400 Nits</td>
+                                </tr>
+                                <tr
+                                    class="border-b border-outline-variant/30 hover:bg-surface-container transition-colors">
+                                    <td class="py-lg px-lg font-bold">Charging Speed</td>
+                                    <td
+                                        class="text-center py-lg px-lg bg-surface-container-high/30 font-bold text-secondary-fixed">
+                                        19 Min (0-100%)</td>
+                                    <td class="text-center py-lg px-lg">65 Min (0-100%)</td>
+                                    <td class="text-center py-lg px-lg">32 Min (0-100%)</td>
+                                </tr>
+                                <tr
+                                    class="border-b border-outline-variant/30 hover:bg-surface-container transition-colors">
+                                    <td class="py-lg px-lg font-bold">Thermal Control</td>
+                                    <td
+                                        class="text-center py-lg px-lg bg-surface-container-high/30 font-bold text-secondary-fixed">
+                                        Cryo-Layer 3.0</td>
+                                    <td class="text-center py-lg px-lg">Vapor Chamber</td>
+                                    <td class="text-center py-lg px-lg">Vapor Chamber</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Beyond Physical -->
+            <section class="relative h-64 w-full overflow-hidden flex items-center justify-center"
+                style="background: linear-gradient(135deg, #000 0%, #0a0020 50%, #000 100%)">
+                <div class="absolute inset-0"
+                    style="background: radial-gradient(ellipse at center, rgba(88,0,255,0.25) 0%, transparent 70%)">
+                </div>
+                <div class="relative z-10 text-center px-gutter">
+                    <h2 class="text-display-lg font-display-lg text-primary uppercase tracking-tighter">Beyond Physical
+                    </h2>
+                    <p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl mx-auto mt-sm">The software
+                        ecosystem optimized for the X-1 Pro hardware architecture delivers a latency-free experience
+                        unlike any other.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer
+            class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-start gap-md bg-surface-container-lowest border-t border-outline-variant">
+            <div class="space-y-md">
+                <div class="text-headline-lg font-headline-lg font-bold text-primary">Kabil Mobile Shop</div>
+                <p class="text-on-surface-variant max-w-xs text-body-md font-body-md">Precision engineered mobile retail
+                    for the next generation of tech enthusiasts.</p>
+            </div>
+            <p class="text-tertiary text-label-md font-label-md">© 2024 Kabil Mobile Shop. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ PAGE: BRANDS ═══════════════════════════════════════════ -->
+    <div id="page-brands" class="page mt-20"
+        style="background: radial-gradient(circle at 50% 50%, #0f0f0f 0%, #000 100%)">
+        <main class="pt-12 pb-xl px-gutter max-w-screen-xl mx-auto">
+            <!-- Hero -->
+            <section class="mb-xl">
+                <h1 class="text-display-lg font-display-lg shimmer-text mb-sm">GLOBAL BRAND DIRECTORY</h1>
+                <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">Explore the definitive collection
+                    of the world's most innovative hardware manufacturers. From elite artisans to performance giants.
+                </p>
+            </section>
+            <!-- Filter Bar -->
+            <div
+                class="sticky top-20 z-40 mb-lg py-md glass-effect border-y border-outline-variant flex flex-wrap items-center justify-between gap-md">
+                <div class="flex gap-sm flex-wrap">
+                    <button id="filter-all" onclick="filterBrands('all',this)"
+                        class="px-md py-xs bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider transition-all hover:opacity-90">All
+                        Brands</button>
+                    <button id="filter-elite" onclick="filterBrands('elite',this)"
+                        class="px-md py-xs border border-outline-variant text-on-surface-variant font-label-md text-label-md uppercase tracking-wider hover:border-primary transition-all">Elite</button>
+                    <button id="filter-performance" onclick="filterBrands('performance',this)"
+                        class="px-md py-xs border border-outline-variant text-on-surface-variant font-label-md text-label-md uppercase tracking-wider hover:border-primary transition-all">Performance</button>
+                    <button id="filter-value" onclick="filterBrands('value',this)"
+                        class="px-md py-xs border border-outline-variant text-on-surface-variant font-label-md text-label-md uppercase tracking-wider hover:border-primary transition-all">Value</button>
+                </div>
+                <div class="relative flex-grow md:flex-grow-0 md:w-80">
+                    <span
+                        class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant"
+                        style="font-size:18px">search</span>
+                    <input id="brand-search" oninput="searchBrands(this.value)"
+                        class="w-full bg-surface-container-low border-none focus:ring-1 focus:ring-primary text-body-md font-body-md pl-10 py-xs"
+                        placeholder="Search brands..." type="text" />
+                </div>
+            </div>
+
+            <!-- Brand Cards -->
+            <div id="brands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                <!-- Samsung -->
+                <div class="brand-card-glow relative p-md bg-[#0f0f0f] border border-outline-variant flex flex-col group h-full"
+                    data-tier="elite" data-brand="samsung">
+                    <div class="flex justify-between items-start mb-lg">
+                        <div><span
+                                class="text-label-md font-label-md text-secondary-fixed mb-xs tracking-widest uppercase block">Elite
+                                Tier</span>
+                            <h3 class="text-headline-lg font-headline-lg text-on-surface">Samsung</h3>
+                        </div>
+                        <div
+                            class="w-16 h-16 bg-white p-2 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+                            <img class="w-full h-auto object-contain"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz38nzp_FkEbHWOLviort9c2tCs7siBOWjPZMkVZHyyLJKMcFSXf73ongjZIyy70Y9RJYqC2vMhBZu9a7am-E_JbF1sZ09kFBecwSYkSxpRWzq5u0kkWOlx77opiowtOixibojboPMTR4t5IcbzxsTNEQchuZrU7DiSfsJ5FW4nRnUPJfcSIOIdBSZK6XiXk4WHP4lr5ipW31LEJszEndYK2Ftc7MLXfbrw7LPO3wKaM2HHqmFVER9wm4sH63ZhyXVpRS4DBofntc"
+                                alt="Samsung" /></div>
+                    </div>
+                    <div class="relative flex-grow flex items-center justify-center py-md">
+                        <div class="w-full h-64 bg-contain bg-center bg-no-repeat rim-light-image"
+                            style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsD6ehj36E0UQeWfMyPWbRaNHVm3dQUydoj7KCbr8yUtV3nPBvXi1C5jAF-eHuwcQPn9nYHYhA2SGy-PzzSQwVoNAY00RvkYlVlOmGAFV3fu_oeL-AlbhI7p9IBdgEfU6-IhAfSHfhKMtu0lmZDln8uT0FCo2UegJKGRdch3kC71wH4XwVzomnem2QJD7SKNFtplFNR9Awvao-xnEb6Uo0ZjUmLDfCeI_Lm-aEMduRALpeCpVf0b_TpB1F7xXOqTsinZK8HsBjtrY')">
+                        </div>
+                    </div>
+                    <div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-end">
+                        <div>
+                            <p class="text-label-md font-label-md text-on-surface-variant uppercase">Latest Flagship</p>
+                            <p class="text-body-md font-body-md font-bold text-on-surface">Galaxy S24 Ultra</p>
+                        </div>
+                        <button onclick="showPage('product')"
+                            class="bg-primary-container text-white px-md py-xs font-label-md text-label-md uppercase hover:opacity-80 transition-all">Explore</button>
+                    </div>
+                </div>
+                <!-- Apple -->
+                <div class="brand-card-glow relative p-md bg-[#0f0f0f] border border-outline-variant flex flex-col group h-full"
+                    data-tier="elite" data-brand="apple">
+                    <div class="flex justify-between items-start mb-lg">
+                        <div><span
+                                class="text-label-md font-label-md text-secondary-fixed mb-xs tracking-widest uppercase block">Elite
+                                Tier</span>
+                            <h3 class="text-headline-lg font-headline-lg text-on-surface">Apple</h3>
+                        </div>
+                        <div
+                            class="w-16 h-16 bg-white p-2 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+                            <img class="w-full h-auto object-contain"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZI9c9Az1oXFFzDmQ07nG2rmGtPsdp_bU4Kz_ZMklqEk-Jx2o6l1EJ1h_QVo8CPRXmb-5nVCL9HT1Mk78rK-HZqboMWlHPVdFsipZCLZa-GUDDkHa7a6AhEvoRe6ePYjNI9HHqK6oBW_5ab8fDO6kYkrbZPFkNxBajpKjEuaiO2kBU84wai-nQO8czmv5n4FtDn0cPzNCouNiu2zHh2Ve89Ls9wwJEaUPHn8DIs19FWteg1_k_zMJv2bJgs_Bf-7UVc-Ziv-rUJ84"
+                                alt="Apple" /></div>
+                    </div>
+                    <div class="relative flex-grow flex items-center justify-center py-md">
+                        <div class="w-full h-64 bg-contain bg-center bg-no-repeat rim-light-image"
+                            style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuCH5MreitEF6bV2NNxWTY7bOFJLZ9qbOoQvPfLGbo5HajX6NGMlGoDPoG15QqZgJtYmU2CdddC_g8sy1DPLuh9kmAohcuntc2YButft5NPiOGgoAV_ATbGQip0Jbhw-jTC1pUzdkNR-KfWFQpapMUAMr2uztxBqUIkFg55ohvfZhblOo9J9P6ukyzdhgfv_tfwHryWXEHk9mWdM9Bbmv2-sxIu0lsxdok6gQK9A4zTJCmQuxbsxp68whLNscuAUV9aZLXQkOxx0ABw')">
+                        </div>
+                    </div>
+                    <div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-end">
+                        <div>
+                            <p class="text-label-md font-label-md text-on-surface-variant uppercase">Latest Flagship</p>
+                            <p class="text-body-md font-body-md font-bold text-on-surface">iPhone 15 Pro Max</p>
+                        </div>
+                        <button onclick="showPage('product')"
+                            class="bg-primary-container text-white px-md py-xs font-label-md text-label-md uppercase hover:opacity-80 transition-all">Explore</button>
+                    </div>
+                </div>
+                <!-- Google -->
+                <div class="brand-card-glow relative p-md bg-[#0f0f0f] border border-outline-variant flex flex-col group h-full"
+                    data-tier="performance" data-brand="google">
+                    <div class="flex justify-between items-start mb-lg">
+                        <div><span
+                                class="text-label-md font-label-md text-secondary-fixed mb-xs tracking-widest uppercase block">Performance
+                                Tier</span>
+                            <h3 class="text-headline-lg font-headline-lg text-on-surface">Google</h3>
+                        </div>
+                        <div
+                            class="w-16 h-16 bg-white p-2 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+                            <img class="w-full h-auto object-contain"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuADMdRsIDEfAASLJ1OpDPGc4RNhiHY-ijlHRrmMYH65JrXkRbfV8viMI9kizO4n0S36fgGUHS9wsM4WkxbLoGGQdfoF-A2reRCfUfPI6VItXtft5fgfPfK4LluMI9XCOyH9rj4ArHt-5DNpth2a56et5FH6nMigX-zE3swnwurro-HP1Ky2x5XdKvu73WfRWMNrN0nm9y1DB7nuIah3ZMZD7OEsuUV51jtLR8Y_8v_9ka6YUlBcdGt0j1iBlNucnTmNPAoULqHc"
+                                alt="Google" /></div>
+                    </div>
+                    <div class="relative flex-grow flex items-center justify-center py-md">
+                        <div class="w-full h-64 bg-contain bg-center bg-no-repeat rim-light-image"
+                            style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHdQT_ahrNFwVwgmleQQa8K2poI-aSW18it78o9FWFl8qKhFgcEBJw4l6SPgz8UoennJhOnunjJnq6EQfkGwbQ9q3fneRJkL1wS63Yn9yJmMp7LeO0GyxW6bBarrt8yzpU52HfKmzn1_8vt84_t4xA8UAiH_W_CibLO0KLes8V5IdloT29nGHQy45vMuq7FmZW_Q5LUQjwWRFEdOOfK0NOEhS1Yf3QQBqw-rXFco-zIw6GmBV6kKJ8PYRPOFvK4_frrzxPYddIb64')">
+                        </div>
+                    </div>
+                    <div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-end">
+                        <div>
+                            <p class="text-label-md font-label-md text-on-surface-variant uppercase">Latest Flagship</p>
+                            <p class="text-body-md font-body-md font-bold text-on-surface">Pixel 8 Pro</p>
+                        </div>
+                        <button onclick="showPage('product')"
+                            class="bg-primary-container text-white px-md py-xs font-label-md text-label-md uppercase hover:opacity-80 transition-all">Explore</button>
+                    </div>
+                </div>
+                <!-- Sony -->
+                <div class="brand-card-glow relative p-md bg-[#0f0f0f] border border-outline-variant flex flex-col group h-full"
+                    data-tier="elite" data-brand="sony">
+                    <div class="flex justify-between items-start mb-lg">
+                        <div><span
+                                class="text-label-md font-label-md text-secondary-fixed mb-xs tracking-widest uppercase block">Elite
+                                Tier</span>
+                            <h3 class="text-headline-lg font-headline-lg text-on-surface">Sony</h3>
+                        </div>
+                        <div
+                            class="w-16 h-16 bg-white p-2 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+                            <img class="w-full h-auto object-contain"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDXsVNaSyavm4i1XdWt6ynm0sl1sCszgBfhrVH-m0IpYX7UewMXrWZ_Zc6IE46ajVC1IDVUovqT-FzEKDEiYvxPkXQOrrC_Fj6mN0ro66aunpTxZptg4-CtBZZ5uL1Ed85tzts8dbweJuqorp-QiLIJ8VKivKk6qL8Dros8kMoGAfINb2XR298O0t-2DkVX3NraQjnnjnJrUvHbnDDrZuP4reRuuTzn0z12gbEEUoSdAAlrdW5Ndzgtmi70Xdm369B9jXdH9UrYtI"
+                                alt="Sony" /></div>
+                    </div>
+                    <div class="relative flex-grow flex items-center justify-center py-md">
+                        <div class="w-full h-64 bg-contain bg-center bg-no-repeat rim-light-image"
+                            style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-CDOSJFcRLbetxCbxQq1trOOOajfxNxhAThifsnq9aCOxRiP_QeUpxXEJjiHz6BPKV1_dIFU6iaVn7PJkwZ1QGgGJQd0VGZhHaWTT6HaCs5UFnckoJ-6D3dgAZg8-kPvmWFFAJXaYF0Pc6LdaGu6W2bRrfmQIQjhXLZjzyjRX9w4dL4Oc_6pipzMXsDYmE8Pcq0HghHtt8eGwFA5Bqbg9HbgOnhB8lF6L7Id8gSeWV8NorI4swIjrYQ9QqIALzMVHIGt62r2BltU')">
+                        </div>
+                    </div>
+                    <div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-end">
+                        <div>
+                            <p class="text-label-md font-label-md text-on-surface-variant uppercase">Latest Flagship</p>
+                            <p class="text-body-md font-body-md font-bold text-on-surface">Xperia 1 V</p>
+                        </div>
+                        <button onclick="showPage('product')"
+                            class="bg-primary-container text-white px-md py-xs font-label-md text-label-md uppercase hover:opacity-80 transition-all">Explore</button>
+                    </div>
+                </div>
+                <!-- Nothing -->
+                <div class="brand-card-glow relative p-md bg-[#0f0f0f] border border-outline-variant flex flex-col group h-full"
+                    data-tier="performance" data-brand="nothing">
+                    <div class="flex justify-between items-start mb-lg">
+                        <div><span
+                                class="text-label-md font-label-md text-secondary-fixed mb-xs tracking-widest uppercase block">Performance
+                                Tier</span>
+                            <h3 class="text-headline-lg font-headline-lg text-on-surface">Nothing</h3>
+                        </div>
+                        <div
+                            class="w-16 h-16 bg-white p-2 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+                            <img class="w-full h-auto object-contain"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXIMhlR_FmOUQBJV0NL_AaFYeemGESjWHirxaBwWyzE1XmNZCHWKFH7xbEdhDYKDvYBIu5KT8ccp7z_Ash3zobJSub9LyMR_0-LKHGgbHfbnr926UaKjHB08thVJTWVPEJwzGsz2bPQn5Tpv_0w0Nz794GINQdSwA-Os7e3Ksq7b3sitgyacaxYaMNjY5QGHDvax9EzdC2lSD2fDLzhEJFh5WxyaN9Q9bql6TgHhkwo2vdjzOY6f4loKTw8z7VYocWn8gZmV29FvA"
+                                alt="Nothing" /></div>
+                    </div>
+                    <div class="relative flex-grow flex items-center justify-center py-md">
+                        <div class="w-full h-64 bg-contain bg-center bg-no-repeat rim-light-image"
+                            style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCcAFQz9hiecyndZHYmhHofJFZURN0XS2C2AWcNf-wkuCHjkX98go1Q9oUzT_syWTW_O2qBK6hCOCaQzae8T6rgaS3n3BZSXVg-AMbptN7SVZM7dSdEMmUi_SJfj5hLjpZ4ckaUmaYOm1rMXxcEi87gvRx1QFI7Xt0GU-VlvPFewDSMvhFGZnCaVdCNCvuhN8oo4R0emxudc6Hzb9kUo8uByJbk3_BoOtDmGW8fhB7h10j9i2OwbwpFyIxnta1qCqUBjB7WC3zpOQ')">
+                        </div>
+                    </div>
+                    <div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-end">
+                        <div>
+                            <p class="text-label-md font-label-md text-on-surface-variant uppercase">Latest Flagship</p>
+                            <p class="text-body-md font-body-md font-bold text-on-surface">Phone (2)</p>
+                        </div>
+                        <button onclick="showPage('product')"
+                            class="bg-primary-container text-white px-md py-xs font-label-md text-label-md uppercase hover:opacity-80 transition-all">Explore</button>
+                    </div>
+                </div>
+                <!-- Xiaomi -->
+                <div class="brand-card-glow relative p-md bg-[#0f0f0f] border border-outline-variant flex flex-col group h-full"
+                    data-tier="performance" data-brand="xiaomi">
+                    <div class="flex justify-between items-start mb-lg">
+                        <div><span
+                                class="text-label-md font-label-md text-secondary-fixed mb-xs tracking-widest uppercase block">Performance
+                                Tier</span>
+                            <h3 class="text-headline-lg font-headline-lg text-on-surface">Xiaomi</h3>
+                        </div>
+                        <div
+                            class="w-16 h-16 bg-white p-2 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+                            <img class="w-full h-auto object-contain"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3LoTfNvfJcZFyIndHqqEJaZ4YFXfjf0bXwmH59ZQ5waXt1R5FQ2AC1337PvpgwAmCtYgL4CxtXpPoztWtKrNsb_bpHzwz3Z6COy_hwUwcFYpB3BvcJaCwnHdeIVqaoAzJSwNDUjUZ5w47DUwyRphmTeqnU2CmyAJZBWlgHJImQw0nI3eAG31tJC1QEKxkoIZogo7gqoR0-zEpdG1jP6a_p8A6ehLM_pJNMgCkuVeYsq2FdwFkKI5e2i7hpFSVaQJLeGfV1fWN7kE"
+                                alt="Xiaomi" /></div>
+                    </div>
+                    <div class="relative flex-grow flex items-center justify-center py-md">
+                        <div class="w-full h-64 bg-contain bg-center bg-no-repeat rim-light-image"
+                            style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlGiC8FkreYgF-toKViayX8DOYL2tr5AxySWJ7k4ADX9wI2jWDJ4MJ2prmkY8bBH0tiS5iRiNcZUq57VwXpW8zjjeQQ9SNPIsNit0SeevFlKqvddZWF1hwpiqn1jw-D9yprVJqq2utM1xrq35flQmXCQ12v15H0mvIPrNKLukQ-HjWCBpK8ChmWoju5mR8zJtzD8xIYGiuUSxB_i_If7nGCZgS6YMYzgPO0cicKQUdDZa1K62balMk6BrHRbCoplJWgRugx-D3kcI')">
+                        </div>
+                    </div>
+                    <div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-end">
+                        <div>
+                            <p class="text-label-md font-label-md text-on-surface-variant uppercase">Latest Flagship</p>
+                            <p class="text-body-md font-body-md font-bold text-on-surface">Xiaomi 14 Ultra</p>
+                        </div>
+                        <button onclick="showPage('product')"
+                            class="bg-primary-container text-white px-md py-xs font-label-md text-label-md uppercase hover:opacity-80 transition-all">Explore</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Brand Index -->
+            <section class="mt-xl">
+                <div class="flex items-center justify-between mb-lg">
+                    <h2 class="text-headline-xl font-headline-xl text-on-surface uppercase tracking-tight">Full Brand
+                        Index</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-sm" id="mini-brands"></div>
+            </section>
+        </main>
+
+        <footer
+            class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-start gap-md bg-surface-container-lowest border-t border-outline-variant mt-xl">
+            <div class="flex flex-col gap-sm">
+                <div class="text-headline-lg font-headline-lg font-bold text-primary">Kabil Mobile Shop</div>
+                <p class="text-body-md font-body-md text-on-surface-variant max-w-xs">© 2024 Kabil Mobile Shop. All
+                    Rights Reserved. Engineered for Excellence.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ PAGE: CHECKOUT ═══════════════════════════════════════════ -->
+    <div id="page-checkout" class="page mt-20">
+        <main class="pt-12 pb-xl px-gutter max-w-screen-xl mx-auto">
+            <!-- Stepper -->
+            <nav class="flex items-center justify-start gap-lg mb-xl border-b border-outline-variant/30">
+                <div class="pb-base step-active flex items-center gap-xs" id="step-1">
+                    <span class="text-label-md font-label-md">01</span>
+                    <span class="text-headline-lg font-headline-lg">Shipping</span>
+                </div>
+                <div class="pb-base text-on-surface-variant flex items-center gap-xs opacity-50" id="step-2">
+                    <span class="text-label-md font-label-md">02</span>
+                    <span class="text-headline-lg font-headline-lg">Payment</span>
+                </div>
+                <div class="pb-base text-on-surface-variant flex items-center gap-xs opacity-50" id="step-3">
+                    <span class="text-label-md font-label-md">03</span>
+                    <span class="text-headline-lg font-headline-lg">Review</span>
+                </div>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <!-- Shipping Form -->
+                <section class="lg:col-span-7 space-y-lg">
+                    <div class="space-y-md">
+                        <h2 class="text-headline-xl font-headline-xl text-primary">Delivery Details</h2>
+                        <p class="text-on-surface-variant">Please enter the destination for your precision hardware.</p>
+                    </div>
+                    <div id="checkout-form-container" class="space-y-lg">
+                        <!-- Step 1: Shipping -->
+                        <div id="step-1-form">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-md">
+                                <div class="flex flex-col gap-xs">
+                                    <label
+                                        class="text-label-md font-label-md text-primary uppercase tracking-widest">First
+                                        Name</label>
+                                    <input
+                                        class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface placeholder-outline/50 transition-all"
+                                        placeholder="Aiden" type="text" />
+                                </div>
+                                <div class="flex flex-col gap-xs">
+                                    <label
+                                        class="text-label-md font-label-md text-primary uppercase tracking-widest">Last
+                                        Name</label>
+                                    <input
+                                        class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface placeholder-outline/50 transition-all"
+                                        placeholder="Pierce" type="text" />
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-xs mb-md">
+                                <label
+                                    class="text-label-md font-label-md text-primary uppercase tracking-widest">Shipping
+                                    Address</label>
+                                <input
+                                    class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface placeholder-outline/50 transition-all"
+                                    placeholder="123 Cyber-Noir Plaza, Sector 7G" type="text" />
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-md">
+                                <div class="flex flex-col gap-xs">
+                                    <label
+                                        class="text-label-md font-label-md text-primary uppercase tracking-widest">City</label>
+                                    <input
+                                        class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface transition-all"
+                                        placeholder="Mumbai" type="text" />
+                                </div>
+                                <div class="flex flex-col gap-xs">
+                                    <label
+                                        class="text-label-md font-label-md text-primary uppercase tracking-widest">State</label>
+                                    <input
+                                        class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface transition-all"
+                                        placeholder="Maharashtra" type="text" />
+                                </div>
+                                <div class="flex flex-col gap-xs">
+                                    <label
+                                        class="text-label-md font-label-md text-primary uppercase tracking-widest">ZIP
+                                        Code</label>
+                                    <input
+                                        class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface transition-all"
+                                        placeholder="400001" type="text" />
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-xs mb-lg">
+                                <label class="text-label-md font-label-md text-primary uppercase tracking-widest">Phone
+                                    Number</label>
+                                <div class="flex">
+                                    <span
+                                        class="bg-surface-container border-b border-outline-variant p-md text-outline">+91</span>
+                                    <input
+                                        class="flex-grow bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface transition-all"
+                                        placeholder="9876543210" type="tel" />
+                                </div>
+                            </div>
+                            <button onclick="nextStep()"
+                                class="w-full md:w-auto px-10 py-md bg-primary-container text-white font-headline-lg uppercase tracking-tighter hover:opacity-90 active:scale-95 transition-all subtle-glow">
+                                Proceed to Payment
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Payment (hidden) -->
+                        <div id="step-2-form" class="hidden space-y-lg">
+                            <div
+                                class="h-64 bg-surface-container border border-dashed border-outline-variant flex items-center justify-center">
+                                <div class="text-center">
+                                    <span class="material-symbols-outlined text-primary block mb-md"
+                                        style="font-size:64px">account_balance_wallet</span>
+                                    <p class="text-headline-lg">Secure Payment Gateway</p>
+                                    <p class="text-on-surface-variant text-body-md mt-sm">256-bit encrypted transaction
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 gap-md">
+                                <div class="flex flex-col gap-xs">
+                                    <label
+                                        class="text-label-md font-label-md text-primary uppercase tracking-widest">Card
+                                        Number</label>
+                                    <input
+                                        class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface transition-all"
+                                        placeholder="•••• •••• •••• ••••" type="text" />
+                                </div>
+                                <div class="grid grid-cols-2 gap-md">
+                                    <div class="flex flex-col gap-xs">
+                                        <label
+                                            class="text-label-md font-label-md text-primary uppercase tracking-widest">Expiry</label>
+                                        <input
+                                            class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface transition-all"
+                                            placeholder="MM / YY" type="text" />
+                                    </div>
+                                    <div class="flex flex-col gap-xs">
+                                        <label
+                                            class="text-label-md font-label-md text-primary uppercase tracking-widest">CVV</label>
+                                        <input
+                                            class="bg-surface-container-low border-b border-outline-variant p-md input-focus-effect text-on-surface transition-all"
+                                            placeholder="•••" type="text" />
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="nextStep()"
+                                class="w-full md:w-auto px-10 py-md bg-primary-container text-white font-headline-lg uppercase tracking-tighter hover:opacity-90 active:scale-95 transition-all subtle-glow">
+                                Review Order
+                            </button>
+                        </div>
+
+                        <!-- Step 3: Review (hidden) -->
+                        <div id="step-3-form" class="hidden space-y-lg">
+                            <div class="bg-surface-container p-lg border border-outline-variant space-y-md">
+                                <h3 class="text-headline-lg font-headline-lg text-primary">Order Confirmed!</h3>
+                                <div class="flex items-center gap-md">
+                                    <span class="material-symbols-outlined text-green-500"
+                                        style="font-size:48px">check_circle</span>
+                                    <div>
+                                        <p class="text-body-lg font-bold">Thank you for your order.</p>
+                                        <p class="text-on-surface-variant text-body-md">Order #KMS-2024-77341 • Est.
+                                            delivery: 2–4 business days</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="showPage('home')"
+                                class="w-full md:w-auto px-10 py-md border border-on-surface text-on-surface font-headline-lg uppercase tracking-tighter hover:bg-on-surface hover:text-surface transition-all">
+                                Continue Shopping
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Order Manifest -->
+                <aside class="lg:col-span-5">
+                    <div
+                        class="sticky top-32 bg-surface-container-low p-lg border border-outline-variant/30 subtle-glow">
+                        <h3 class="text-headline-lg font-headline-lg text-primary mb-lg uppercase tracking-tighter">
+                            Order Manifest</h3>
+                        <div id="order-manifest-items" class="space-y-lg">
+                            <!-- Populated by JS -->
+                            <div class="flex gap-md group">
+                                <div
+                                    class="w-24 h-24 bg-black overflow-hidden flex-shrink-0 border border-outline-variant/20">
+                                    <img class="w-full h-full object-cover"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNktTB7maRlQwS7jQtyCBA0WYxikvwjsWG3LQ7ruFvK--kQoWct1Ks3XUjKKABGGEO9VKtbcwVwPZ9w2IJ0wts74WTsayW1is2jvwXJqKcBj6tAIjDw3wI7AWes3ywUO_Jdja9zYwIyaOBxRq160HfdY9wab_TwRm3nMCnVg_eWu6o12INFFkJjaPCvacl32rL8mSKueBgWMVKGyYvYLnXdSIvOMxgwd4mH240CTSJMJZZF1V5NQ6j_qWYpwuVnKoMc3_U3kHC_84"
+                                        alt="Neon X-1 Pro" />
+                                </div>
+                                <div class="flex flex-col justify-between py-xs">
+                                    <div>
+                                        <h4 class="text-headline-lg font-headline-lg leading-none">Neon X-1 Pro</h4>
+                                        <p
+                                            class="text-label-md font-label-md text-outline uppercase tracking-widest mt-xs">
+                                            12GB RAM / 512GB / Obsidian</p>
+                                    </div>
+                                    <span class="text-price-xl font-price-xl text-primary">₹99,999.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="border-outline-variant/30 my-lg" />
+                        <div class="space-y-sm">
+                            <div class="flex justify-between text-body-md"><span
+                                    class="text-on-surface-variant">Subtotal</span><span id="manifest-subtotal"
+                                    class="text-on-surface font-price-xl" style="font-size:18px">₹99,999.00</span></div>
+                            <div class="flex justify-between text-body-md"><span class="text-on-surface-variant">Express
+                                    Shipping</span><span class="text-secondary font-price-xl"
+                                    style="font-size:18px">FREE</span></div>
+                            <div class="flex justify-between text-body-md"><span class="text-on-surface-variant">GST
+                                    (18%)</span><span class="text-on-surface font-price-xl"
+                                    style="font-size:18px">Included</span></div>
+                        </div>
+                        <hr class="border-outline-variant/30 my-lg" />
+                        <div class="flex justify-between items-end">
+                            <span class="text-headline-lg font-headline-lg text-primary uppercase">Total</span>
+                            <span id="manifest-total" class="text-price-xl font-price-xl text-primary"
+                                style="font-size:36px">₹99,999.00</span>
+                        </div>
+                        <!-- Promo -->
+                        <div class="pt-md">
+                            <div class="flex gap-xs border-b border-outline-variant pb-xs">
+                                <input
+                                    class="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder-outline/30 flex-grow uppercase text-label-md tracking-widest"
+                                    placeholder="Promo Code" type="text" />
+                                <button
+                                    class="text-secondary font-label-md text-label-md uppercase tracking-widest hover:text-white transition-colors">Apply</button>
+                            </div>
+                        </div>
+                        <!-- Trust -->
+                        <div
+                            class="pt-lg flex items-center gap-md opacity-40 hover:opacity-100 transition-all grayscale hover:grayscale-0">
+                            <span class="material-symbols-outlined" style="font-size:32px">verified_user</span>
+                            <span class="material-symbols-outlined" style="font-size:32px">shield</span>
+                            <span class="material-symbols-outlined" style="font-size:32px">lock</span>
+                            <p class="text-label-md font-label-md uppercase tracking-widest ml-auto">Encrypted Checkout
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <footer
+            class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-start gap-md bg-surface-container-lowest border-t border-outline-variant mt-20">
+            <div class="space-y-sm">
+                <div class="text-headline-lg font-headline-lg font-bold text-primary uppercase">Kabil Mobile Shop</div>
+                <p class="text-on-surface-variant text-body-md max-w-xs">© 2024 Kabil Mobile Shop. All Rights Reserved.
+                    Engineered for Excellence.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ SCRIPTS ═══════════════════════════════════════════ -->
+    <script>
+        // ── State ──
+        let cart = [];
+        let currentStep = 1;
+
+        // ── Page Navigation ──
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            const navEl = document.getElementById('nav-' + page);
+            if (navEl) navEl.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (page === 'brands') buildMiniBrands();
+            if (page === 'checkout') resetCheckout();
+        }
+
+        function toggleMobileMenu() {
+            const m = document.getElementById('mobile-menu');
+            m.classList.toggle('hidden');
+        }
+
+        // ── Cart ──
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            showToast('Added — ' + name);
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const empty = document.getElementById('cart-empty');
+            if (cart.length === 0) {
+                empty.style.display = 'flex';
+                return;
+            }
+            empty.style.display = 'none';
+            // Remove old items except empty
+            container.querySelectorAll('.cart-item').forEach(el => el.remove());
+            cart.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'cart-item flex justify-between items-center border-b border-outline-variant pb-md';
+                div.innerHTML = `
+        <div>
+          <p class="font-bold text-on-surface">${item.name}</p>
+          <p class="text-primary text-label-md">${item.price}</p>
+        </div>
+        <button onclick="removeFromCart(${i})" class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors" style="font-size:18px">delete</button>
+      `;
+                container.insertBefore(div, empty);
+            });
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function removeFromCart(i) {
+            cart.splice(i, 1);
+            updateCartUI();
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function openCart() { document.getElementById('cart-drawer').classList.add('open'); document.getElementById('cart-overlay').classList.add('open'); }
+        function closeCart() { document.getElementById('cart-drawer').classList.remove('open'); document.getElementById('cart-overlay').classList.remove('open'); }
+
+        // ── Toast ──
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // ── Product page ──
+        function switchImg(thumb, src) {
+            document.getElementById('main-product-img').src = src;
+        }
+
+        function selectColor(btn, name) {
+            document.querySelectorAll('[title]').forEach(b => b.classList.remove('color-swatch-active'));
+            btn.classList.add('color-swatch-active');
+            document.getElementById('color-label').textContent = 'Finish: ' + name;
+        }
+
+        function selectStorage(label, btn) {
+            ['stor-256', 'stor-512'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('border-primary', 'bg-primary/10', 'text-on-primary-container');
+                el.classList.add('border-outline-variant');
+            });
+            btn.classList.add('border-primary', 'bg-primary/10', 'text-on-primary-container');
+            btn.classList.remove('border-outline-variant');
+        }
+
+        // ── Brands page ──
+        function buildMiniBrands() {
+            const brands = ["Motorola", "Asus", "Nokia", "Huawei", "OnePlus", "Oppo", "Vivo", "Realme", "Honor", "ZTE", "Black Shark", "ROG", "Meizu", "Fairphone", "CAT", "Ulefone", "Doogee", "Cubot", "Tecno", "Infinix"];
+            const container = document.getElementById('mini-brands');
+            if (container.children.length > 0) return;
+            brands.forEach(b => {
+                const div = document.createElement('div');
+                div.className = 'p-sm bg-surface-container-low border border-transparent hover:border-primary transition-all cursor-pointer group';
+                div.innerHTML = `<div class="flex items-center gap-sm"><div class="w-8 h-8 bg-on-surface-variant opacity-20 group-hover:opacity-100 transition-opacity"></div><span class="text-label-md font-label-md text-on-surface-variant group-hover:text-primary">${b}</span></div>`;
+                container.appendChild(div);
+            });
+            const loadMore = document.createElement('div');
+            loadMore.className = 'col-span-full p-md text-center';
+            loadMore.innerHTML = `<button class="text-label-md font-label-md text-secondary underline hover:text-secondary-container transition-all">Load Remaining 80 Brands...</button>`;
+            container.appendChild(loadMore);
+        }
+
+        function filterBrands(tier, btn) {
+            document.querySelectorAll('#brands-grid > div').forEach(card => {
+                if (tier === 'all' || card.dataset.tier === tier) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            // Update button states
+            document.querySelectorAll('#filter-all,#filter-elite,#filter-performance,#filter-value').forEach(b => {
+                b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                b.classList.add('border', 'border-outline-variant', 'text-on-surface-variant');
+            });
+            btn.classList.add('bg-primary-container', 'text-on-primary-container');
+            btn.classList.remove('border', 'border-outline-variant', 'text-on-surface-variant');
+        }
+
+        function searchBrands(val) {
+            const term = val.toLowerCase();
+            document.querySelectorAll('#brands-grid > div').forEach(card => {
+                const name = (card.dataset.brand || '').toLowerCase();
+                card.style.display = name.includes(term) ? 'flex' : 'none';
+            });
+        }
+
+        // ── Checkout steps ──
+        function nextStep() {
+            if (currentStep >= 3) return;
+            document.getElementById('step-' + currentStep + '-form').classList.add('hidden');
+            document.getElementById('step-' + currentStep).classList.remove('step-active');
+            document.getElementById('step-' + currentStep).classList.add('opacity-50', 'text-on-surface-variant');
+            currentStep++;
+            document.getElementById('step-' + currentStep + '-form').classList.remove('hidden');
+            document.getElementById('step-' + currentStep).classList.add('step-active');
+            document.getElementById('step-' + currentStep).classList.remove('opacity-50', 'text-on-surface-variant');
+        }
+
+        function resetCheckout() {
+            currentStep = 1;
+            ['step-1-form', 'step-2-form', 'step-3-form'].forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (i === 0) el.classList.remove('hidden'); else el.classList.add('hidden');
+            });
+            [1, 2, 3].forEach(i => {
+                const el = document.getElementById('step-' + i);
+                if (i === 1) { el.classList.add('step-active'); el.classList.remove('opacity-50', 'text-on-surface-variant'); }
+                else { el.classList.remove('step-active'); el.classList.add('opacity-50', 'text-on-surface-variant'); }
+            });
+        }
+
+        // ── Ripple ──
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left, y = e.clientY - rect.top;
+            const rip = document.createElement('span');
+            Object.assign(rip.style, {
+                position: 'absolute', width: '20px', height: '20px',
+                background: 'rgba(255,255,255,0.25)', borderRadius: '50%',
+                left: x + 'px', top: y + 'px',
+                transform: 'translate(-50%,-50%)', pointerEvents: 'none'
+            });
+            btn.style.position = 'relative';
+            btn.style.overflow = 'hidden';
+            btn.appendChild(rip);
+            rip.animate([{ transform: 'translate(-50%,-50%) scale(0)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(15)', opacity: 0 }],
+                { duration: 600, easing: 'ease-out' }).onfinish = () => rip.remove();
+        });
+
+        // ── Brand parallax ──
+        document.querySelectorAll('.brand-card-glow').forEach(card => {
+            const img = card.querySelector('.rim-light-image');
+            if (!img) return;
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+                img.style.transform = `translateX(${x * 15}px) translateY(${y * 15}px) scale(1.05)`;
+            });
+            card.addEventListener('mouseleave', () => { img.style.transform = ''; });
+        });
+
+        // ── Nav init ──
+        document.getElementById('nav-home').classList.add('active');
+
+        // ── Horizontal scroll brands ──
+        const hScroll = document.querySelector('.no-scrollbar');
+        if (hScroll) hScroll.addEventListener('wheel', e => { e.preventDefault(); hScroll.scrollLeft += e.deltaY; }, { passive: false });
+    </script>
+</body>
+
+</html>
